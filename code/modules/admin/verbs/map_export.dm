@@ -457,6 +457,11 @@ GLOBAL_LIST_EMPTY(save_whitelist)
 						if(thing.type in obj_blacklist)
 							continue
 
+						if(istype(thing, /obj/item/canvas))
+							var/obj/item/canvas/canvas = thing
+							if(canvas.loads_painting)
+								canvas.upload_painting()
+
 						//====HANDLE UUID STASIS SAVING====
 						if((save_flag & SAVE_UUID_STASIS) && thing.UUID_saving)
 							// Generate UUID if not present
